@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="Dragoninsel – dein Minecraft-Abenteuer beginnt hier.">
+  <title>Dragoninsel | Minecraft Server</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    :root{--bg:#090711;--panel:#151020;--panel2:#1d142b;--purple:#a855f7;--pink:#d946ef;--text:#f7f2ff;--muted:#b7a9c8;--line:#332342;--glow:0 0 35px #a855f733}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 50% -20%,#48206b 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#090711d9;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+    nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:900;letter-spacing:.5px;font-size:21px}.brand b{color:var(--purple)}
+    .links{display:flex;gap:24px;color:#d9cce8;font-size:13px;font-weight:700}
+    .links a:hover{color:#d8a9ff}
+    .navbtn,.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer;background:linear-gradient(110deg,var(--purple),var(--pink));color:white;box-shadow:var(--glow)}
+    .menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:9px}
+    .hero{min-height:620px;display:grid;place-items:center;text-align:center;padding:90px 0 75px;position:relative;overflow:hidden}
+    .hero:before,.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;filter:blur(100px);opacity:.2;pointer-events:none}
+    .hero:before{background:#a855f7;left:-180px;top:90px}.hero:after{background:#d946ef;right:-180px;bottom:0}
+    .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid #a855f766;background:#a855f71a;padding:8px 13px;border-radius:99px;color:#e4c5ff;font-size:12px;font-weight:800}
+    .dot{width:7px;height:7px;background:#a3ffbd;border-radius:50%;box-shadow:0 0 12px #a3ffbd}
+    h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-5px;margin:25px 0 18px;font-weight:900}
+    h1 span{background:linear-gradient(100deg,#fff,#c084fc 55%,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:620px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.75}
+    .actions{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+    .btn.secondary{background:#ffffff0b;border:1px solid #ffffff24;box-shadow:none}
+    .serverbox{display:flex;align-items:center;gap:14px;margin:48px auto 0;padding:14px 18px;background:#120d1c;border:1px solid var(--line);border-radius:16px;width:max-content;max-width:100%;text-align:left}
+    .servericon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#7e22ce,#d946ef);display:grid;place-items:center;font-size:22px}
+    .serverbox small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.serverbox strong{font-size:14px}
+    .copy{margin-left:10px;border:1px solid #ffffff24;background:#ffffff0b;color:white;border-radius:9px;padding:9px 11px;cursor:pointer}
+    section{padding:82px 0}.eyebrow{color:#c084fc;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:900}
+    h2{font-size:clamp(30px,5vw,46px);letter-spacing:-1.8px;margin:10px 0 12px}
+    .sub{color:var(--muted);line-height:1.7;max-width:650px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+    .card{background:linear-gradient(145deg,#1b1427,#100c18);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 12px 35px #0003}
+    .card .ico{font-size:25px;margin-bottom:17px}.card h3{margin:0 0 9px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+    .featurebox{border:1px solid var(--line);background:linear-gradient(140deg,#20142f,#100c18);border-radius:22px;padding:28px;box-shadow:var(--glow)}
+    .statrow{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #ffffff12;color:var(--muted);font-size:14px}.statrow:last-child{border:0}.statrow strong{color:white}
+    .rules{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+    .rule{display:flex;gap:13px;padding:18px;border:1px solid var(--line);background:#130e1d;border-radius:14px}.num{color:#c084fc;font-weight:900}
+    .rule p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+    .teamcard{text-align:center}.avatar{width:66px;height:66px;margin:0 auto 15px;border-radius:18px;background:linear-gradient(135deg,#6b21a8,#d946ef);display:grid;place-items:center;font-size:27px;font-weight:900}
+    .role{font-size:11px;color:#d8a9ff;background:#a855f71f;border:1px solid #a855f744;padding:5px 9px;border-radius:99px;display:inline-block;margin-top:8px}
+    .cta{border:1px solid #8746bd66;background:radial-gradient(ellipse at 50% 0,#54247777,transparent 70%),#151020;border-radius:24px;text-align:center;padding:48px 24px}
+    footer{border-top:1px solid #ffffff12;padding:26px 0;color:#9e90ad;font-size:12px}
+    .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .notice{font-size:12px;color:#a99bb8;margin-top:14px}
+    @media(max-width:760px){.links{display:none;position:absolute;top:74px;left:0;right:0;background:#100b19;padding:22px;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.navbtn{display:none}.cards{grid-template-columns:1fr}.split{grid-template-columns:1fr}.rules{grid-template-columns:1fr}h1{letter-spacing:-3px}.hero{min-height:570px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="#home">🐉 DRAGON<b>INSEL</b></a>
+  <div class="links" id="links"><a href="#home">Startseite</a><a href="#regeln">Regeln</a><a href="#team">Team</a><a href="#shop">Shop</a><a href="#bewerben">Bewerbungen</a></div>
+  <a class="navbtn" href="#discord">Discord beitreten</a><button class="menu" id="menu" aria-label="Menü öffnen">☰</button>
+</nav></div></header>
+<main>
+<section class="hero" id="home"><div class="wrap">
+  <div class="tag"><span class="dot"></span> DEIN NÄCHSTES MINECRAFT-ABENTEUER</div>
+  <h1>WILLKOMMEN AUF<br><span>DRAGONINSEL</span></h1>
+  <p class="lead">Eine Community. Unzählige Abenteuer. Erlebe spannende Momente, triff neue Spieler und werde Teil unserer Insel.</p>
+  <div class="actions"><a class="btn" href="#discord">Jetzt mitspielen ↗</a><a class="btn secondary" href="#regeln">Server entdecken</a></div>
+  <div class="serverbox"><div class="servericon">🐉</div><div><small>SERVER-IP · ZUM KOPIEREN</small><strong id="serverip">DEINE-SERVER-IP</strong></div><button class="copy" id="copy">Kopieren</button></div>
+  <div class="notice">Die Server-IP kannst du unten im Code anpassen.</div>
+</div></section>
+<section><div class="wrap split">
+  <div><div class="eyebrow">Warum Dragoninsel?</div><h2>Dein Abenteuer.<br>Deine Geschichte.</h2><p class="sub">Ob du mit Freunden baust, neue Herausforderungen suchst oder einfach eine gute Zeit haben willst – auf Dragoninsel ist Platz für dich.</p>
+    <div class="actions" style="justify-content:flex-start"><a class="btn" href="#team">Lerne das Team kennen</a></div>
+  </div>
+  <div class="featurebox"><div class="eyebrow">SERVER-ÜBERBLICK</div><div class="statrow"><span>Serverstatus</span><strong>IP eintragen</strong></div><div class="statrow"><span>Spieler online</span><strong>— / —</strong></div><div class="statrow"><span>Version</span><strong>Deine Version</strong></div><div class="statrow"><span>Community</span><strong>Dragoninsel</strong></div><p class="notice">Live-Spielerzahlen benötigen eine passende Server-Status-API und deine Serveradresse.</p></div>
+</div></section>
+<section id="regeln"><div class="wrap"><div class="eyebrow">Fair Play</div><h2>Unsere Regeln</h2><p class="sub">Damit alle eine gute Zeit haben, bitten wir dich, diese Grundregeln einzuhalten.</p>
+  <div class="rules">
+    <div class="rule"><span class="num">01</span><div><b>Respektvoll bleiben</b><p>Behandle andere Spieler freundlich. Beleidigungen und Mobbing sind nicht erlaubt.</p></div></div>
+    <div class="rule"><span class="num">02</span><div><b>Kein Cheating</b><p>Keine unerlaubten Hacks, Cheats oder unfairen Vorteile.</p></div></div>
+    <div class="rule"><span class="num">03</span><div><b>Kein Spam</b><p>Vermeide Spam, Werbung und störendes Verhalten im Chat.</p></div></div>
+    <div class="rule"><span class="num">04</span><div><b>Team respektieren</b><p>Folge den Anweisungen des Teams und kläre Probleme ruhig.</p></div></div>
+  </div><p class="notice">Passe die Regeln an das tatsächliche Regelwerk deines Servers an.</p>
+</div></section>
+<section id="team"><div class="wrap"><div class="eyebrow">Die Menschen dahinter</div><h2>Unser Team</h2><p class="sub">Diese Platzhalter kannst du durch eure Teammitglieder ersetzen.</p>
+  <div class="cards">
+    <div class="card teamcard"><div class="avatar">D</div><h3>Dein Name</h3><span class="role">OWNER</span><p style="margin-top:12px">Serverleitung & Organisation</p></div>
+    <div class="card teamcard"><div class="avatar">A</div><h3>Admin Name</h3><span class="role">ADMIN</span><p style="margin-top:12px">Verwaltung & Support</p></div>
+    <div class="card teamcard"><div class="avatar">M</div><h3>Moderator Name</h3><span class="role">MODERATOR</span><p style="margin-top:12px">Community & Moderation</p></div>
+  </div>
+</div></section>
+<section id="shop"><div class="wrap"><div class="eyebrow">Unterstütze den Server</div><h2>Dragoninsel Shop</h2><div class="cta"><div style="font-size:34px">💎</div><h3>Dein Shop kommt hierhin</h3><p class="sub" style="margin:0 auto 22px">Füge hier den Link zu deinem offiziellen Minecraft-Shop ein, sobald er eingerichtet ist.</p><a class="btn secondary" href="#discord">Shop-Link einrichten</a></div></div></section>
+<section id="bewerben"><div class="wrap"><div class="eyebrow">Werde Teil des Teams</div><h2>Bewerbungen</h2><div class="split"><p class="sub">Du möchtest das Dragoninsel-Team unterstützen? Informationen zu offenen Stellen und Bewerbungen findest du auf unserem Discord.</p><div class="featurebox"><h3>Bewirb dich jetzt!</h3><p class="sub">Öffne ein Ticket oder schreibe dem Bewerbungsteam.</p><a class="btn" href="#discord">Zum Discord</a></div></div></div></section>
+<section id="discord"><div class="wrap"><div class="cta"><div class="eyebrow">Werde Teil der Community</div><h2>Wir sehen uns auf Discord!</h2><p class="sub" style="margin:0 auto 24px">Erhalte Updates, finde Mitspieler und bleib auf dem Laufenden.</p><a class="btn" id="discordLink" href="https://discord.com/" target="_blank" rel="noopener">Discord beitreten ↗</a><p class="notice">Ersetze den Discord-Link im Code durch deine eigene Einladung.</p></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Dragoninsel · Minecraft-Community</span><span>Mit ♥ für die Community</span></div></footer>
+<script>
+  // HIER DEINE DATEN EINTRAGEN:
+  const SERVER_IP = "DEINE-SERVER-IP";
+  const DISCORD_INVITE = "https://discord.gg/DEIN-CODE";
+  document.getElementById("serverip").textContent = SERVER_IP;
+  document.getElementById("discordLink").href = DISCORD_INVITE;
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("copy").addEventListener("click", async () => {
+    const btn = document.getElementById("copy");
+    try { await navigator.clipboard.writeText(SERVER_IP); btn.textContent = "Kopiert!"; }
+    catch { btn.textContent = "IP markieren"; }
+    setTimeout(() => btn.textContent = "Kopieren", 1800);
+  });
+  document.getElementById("menu").addEventListener("click",()=>document.getElementById("links").classList.toggle("open"));
+  document.querySelectorAll("#links a").forEach(a=>a.addEventListener("click",()=>document.getElementById("links").classList.remove("open")));
+</script>
+</body></html>
